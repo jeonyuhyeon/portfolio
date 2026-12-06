@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="추억과 기억을 그림으로 표현하는 회화 작가의 온라인 포트폴리오">
+<title>Artist Portfolio | 추억을 그리는 작가</title>
+
+<style>
+:root {
+  --paper: #f7f4ed;
+  --ink: #39352f;
+  --muted: #827b70;
+  --line: #ded8cc;
+  --accent: #9b8068;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif KR", "Batang", "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247,244,237,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1300px;
+  margin: auto;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+nav { display: flex; gap: 28px; }
+
+nav a {
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  transition: color .3s;
+}
+
+nav a:hover { color: var(--ink); }
+
+section {
+  max-width: 1300px;
+  margin: auto;
+  padding: 110px 7%;
+}
+
+.eyebrow {
+  font-family: sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.hero .intro {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  background: #e7dfd2;
+}
+
+.text-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 5px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 43px;
+  letter-spacing: -1px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 65px 35px;
+}
+
+.work-card:nth-child(even) { margin-top: 80px; }
+
+.work-card img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  background: #e7dfd2;
+  transition: opacity .3s;
+}
+
+.work-card img:hover { opacity: .85; }
+
+.work-info {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  gap: 15px;
+}
+
+.work-info h3 { font-size: 19px; }
+
+.work-info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about {
+  background: #eae5da;
+  max-width: none;
+}
+
+.about-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.about h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.about-copy {
+  font-size: 16px;
+  color: #655f55;
+  white-space: pre-line;
+}
+
+.about-quote {
+  margin-top: 35px;
+  font-size: 20px;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-item .year {
+  color: var(--accent);
+  font-family: sans-serif;
+  font-size: 13px;
+}
+
+.experience-item h3 { font-size: 18px; }
+
+.experience-item p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact {
+  text-align: center;
+  padding: 130px 7%;
+  background: #39352f;
+  color: var(--paper);
+  max-width: none;
+}
+
+.contact h2 {
+  font-size: clamp(38px, 5vw, 58px);
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #c7bfb3;
+  margin-bottom: 35px;
+}
+
+.contact a {
+  display: inline-block;
+  border-bottom: 1px solid #c7bfb3;
+  padding-bottom: 5px;
+  color: var(--paper);
+}
+
+footer {
+  background: #39352f;
+  color: #a9a195;
+  text-align: center;
+  padding: 25px;
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-top: 1px solid #514b42;
+}
+
+@media(max-width: 700px) {
+  .nav { padding: 15px 5%; }
+  .logo { font-size: 15px; }
+  nav { gap: 12px; }
+  nav a { font-size: 9px; letter-spacing: 0; }
+  section { padding: 75px 6%; }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 30px;
+  }
+  .hero-image { height: 380px; }
+  .hero h1 { font-size: 48px; }
+  .section-heading h2 { font-size: 34px; }
+  .works-grid { grid-template-columns: 1fr; gap: 40px; }
+  .work-card:nth-child(even) { margin-top: 0; }
+  .work-card img { height: 350px; }
+  .about-inner { grid-template-columns: 1fr; gap: 25px; }
+  .about h2 { font-size: 38px; }
+  .experience-item { grid-template-columns: 80px 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">ARTIST ARCHIVE</a>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#works">WORKS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#exhibitions">EXHIBITIONS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow">PAINTER · PORTFOLIO</p>
+    <h1>추억을<br>그리는 작가</h1>
+    <p class="intro">
+      지나간 시간 속 소중한 기억을 그림으로 담아내고,<br>
+      그 안에서 새로운 원동력을 발견합니다.
+    </p>
+    <a href="#works" class="text-link">작품 감상하기 →</a>
+    <p style="margin-top:55px;font-size:13px;color:var(--muted)">
+      작가 이름: [한글 이름] · [영문 이름]
+    </p>
+  </div>
+  <div>
+    <img class="hero-image" src="artwork-01.jpg" alt="대표 작품">
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SELECTED ARTWORKS</p>
+      <h2>Works</h2>
+    </div>
+    <p class="section-description">기억과 시간, 그리고 그림</p>
+  </div>
+
+  <div class="works-grid">
+
+    <article class="work-card">
+      <img src="artwork-01.jpg" alt="작품 1">
+      <div class="work-info">
+        <div>
+          <h3>[작품 제목 01]</h3>
+          <p>[작품 설명을 입력하세요]</p>
+        </div>
+        <p>[제작 연도]</p>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="artwork-02.jpg" alt="작품 2">
+      <div class="work-info">
+        <div>
+          <h3>[작품 제목 02]</h3>
+          <p>[작품 설명을 입력하세요]</p>
+        </div>
+        <p>[제작 연도]</p>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="artwork-03.jpg" alt="작품 3">
+      <div class="work-info">
+        <div>
+          <h3>[작품 제목 03]</h3>
+          <p>[작품 설명을 입력하세요]</p>
+        </div>
+        <p>[제작 연도]</p>
+      </div>
+    </article>
+
+    <article class="work-card">
+      <img src="artwork-04.jpg" alt="작품 4">
+      <div class="work-info">
+        <div>
+          <h3>[작품 제목 04]</h3>
+          <p>[작품 설명을 입력하세요]</p>
+        </div>
+        <p>[제작 연도]</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <p class="eyebrow">ABOUT THE ARTIST</p>
+      <h2>About<br>Me.</h2>
+      <p style="color:var(--muted);font-size:14px">
+        [한글 이름] / [영문 이름]<br>
+        Painter · 회화
+      </p>
+    </div>
+
+    <div class="about-copy">
+안녕하세요. 지나간 시간 속에 남아 있는 소중한 기억과 감정을 그림으로 표현하는 작가입니다.
+
+누구에게나 마음속에 오래도록 간직하고 싶은 순간들이 있다고 생각합니다. 저는 어린 시절의 풍경과 익숙했던 일상, 시간이 흘러도 희미해지지 않는 추억에서 작업의 영감을 얻습니다.
+
+과거의 기억을 단순히 회상하는 데 그치지 않고, 그 기억이 현재의 나에게 어떤 위로와 원동력이 되는지 작품에 담아내고자 합니다.
+
+제 그림을 바라보는 사람들도 각자의 추억을 떠올리고, 잠시나마 따뜻한 감정을 느낄 수 있기를 바랍니다.
+
+      <p class="about-quote">
+        "기억은 사라지는 것이 아니라<br>
+        새로운 모습으로 다시 그려진다."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EXHIBITIONS -->
+<section id="exhibitions">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">EXHIBITIONS & EXPERIENCE</p>
+      <h2>Exhibitions</h2>
+    </div>
+  </div>
+
+  <div class="experience-list">
+
+    <div class="experience-item">
+      <p class="year">[2026]</p>
+      <div>
+        <h3>[전시 및 활동 제목]</h3>
+        <p>[전시 장소 / 활동 내용]</p>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <p class="year">[2025]</p>
+      <div>
+        <h3>[전시 및 활동 제목]</h3>
+        <p>[전시 장소 / 활동 내용]</p>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <p class="year">[YEAR]</p>
+      <div>
+        <h3>[추가 이력 입력]</h3>
+        <p>[내용 입력]</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="eyebrow">GET IN TOUCH</p>
+  <h2>Let's stay in touch.</h2>
+  <p>작품 및 협업에 관한 문의를 환영합니다.</p>
+
+  <!-- 아래에 본인의 이메일 주소를 입력하세요 -->
+  <a href="mailto:">[이메일 주소 입력하기]</a>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> [작가 이름]. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
